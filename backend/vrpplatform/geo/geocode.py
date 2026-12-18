@@ -44,12 +44,24 @@ def _tokens(text: str) -> list[str]:
     return [w for w in normalize(text).split() if w not in STOP]
 
 
+def _load_table(path: Path) -> dict:
+    """Read the address table from Parquet, or from the same data as a compressed .npz when
+    pyarrow is not installed (slim serverless deployments, see vercel.json)."""
+    try:
+        import pyarrow.parquet as pq
+    except ImportError:
+        pq = None
+    if pq is not None and path.exists():
+        return pq.read_table(path).to_pydict()
+    z = np.load(path.with_suffix(".npz"))
+    return {k: (z[k] if k in ("lon", "lat") else z[k].tolist()) for k in z.files}
+
+
 class AddressIndex:
     def __init__(self, path: Path = DATA / "addresses.parquet"):
-        import pyarrow.parquet as pq
         from scipy.spatial import cKDTree
 
-        t = pq.read_table(path).to_pydict()
+        t = _load_table(path)
         self.street, self.number = t["street"], t["number"]
         self.postcode, self.locality = t["postcode"], t["locality"]
         self.lon, self.lat = np.asarray(t["lon"]), np.asarray(t["lat"])

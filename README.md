@@ -99,3 +99,15 @@ sources, release 2026-12-16.0. Online basemap: OpenFreeMap. Terrain: AWS Terrain
 (Mapzen terrarium). Depot evidence links are in `data/sevilla/depots.json`.
 
 No result is presented as optimal: none of the included solvers proves optimality.
+
+## Deploying to Vercel
+
+The repository deploys to Vercel as one project: `vercel.json` builds the React app into `public/`
+(served from the CDN) and runs the FastAPI backend from `app.py` as a Python function with a slim
+dependency set (`requirements.txt`: no PostGIS driver, pyarrow or matplotlib; the address index is
+read from `data/sevilla/addresses.npz` and the original scripts get a placeholder `matplotlib`).
+
+Limits of the serverless deployment: saved scenarios and solutions live in SQLite under `/tmp`, so
+they disappear when an instance is recycled (set `DATABASE_URL` to a hosted PostgreSQL+PostGIS to
+keep them); each solve must finish within the function's 120 s limit; the offline 3D building
+layer is not shipped, so use the online basemap for buildings.

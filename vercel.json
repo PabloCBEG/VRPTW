@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "fastapi",
+  "buildCommand": "cd frontend && npm ci && npx vite build --outDir ../public --emptyOutDir",
+  "functions": {
+    "app.py": {
+      "maxDuration": 120,
+      "memory": 2048,
+      "excludeFiles": "{frontend/**,public/**,docs/**,backend/tests/**,data/sevilla/addresses.parquet,data/sevilla/.cache/**,**/__pycache__/**,Dockerfile,docker-compose.yml}"
+    }
+  }
+}

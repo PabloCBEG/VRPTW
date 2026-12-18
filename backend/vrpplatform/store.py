@@ -18,7 +18,10 @@ from pathlib import Path
 from sqlalchemy import (JSON, Column, Float, MetaData, String, Table, Text, create_engine, insert, select,
                         text)
 
-DEFAULT_DB = f"sqlite:///{Path(os.environ.get('VRP_STATE_DIR', Path(__file__).resolve().parents[2] / 'var')) / 'platform.db'}"
+# On Vercel only /tmp is writable (and it is per instance, so saved scenarios are not durable there).
+_STATE = os.environ.get("VRP_STATE_DIR") or ("/tmp/vrp" if os.environ.get("VERCEL") else
+                                              Path(__file__).resolve().parents[2] / "var")
+DEFAULT_DB = f"sqlite:///{Path(_STATE) / 'platform.db'}"
 
 meta = MetaData()
 scenarios = Table("scenarios", meta,

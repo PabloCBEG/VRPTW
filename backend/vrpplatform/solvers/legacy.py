@@ -33,7 +33,22 @@ LEGACY_ROOT = Path(os.environ.get("VRP_LEGACY_DIR", Path(__file__).resolve().par
 _LOCK = threading.Lock()                     # the legacy modules keep convergence data in globals
 
 
+def _stub_matplotlib():
+    """The original scripts import matplotlib.pyplot at module level but only plot in their CLI
+    entry points. Slim deployments (vercel.json) leave matplotlib out, so give the import a
+    placeholder module; the solver functions never touch it."""
+    try:
+        import matplotlib.pyplot  # noqa: F401
+    except ImportError:
+        import types
+        mpl = types.ModuleType("matplotlib")
+        mpl.pyplot = types.ModuleType("matplotlib.pyplot")
+        sys.modules["matplotlib"] = mpl
+        sys.modules["matplotlib.pyplot"] = mpl.pyplot
+
+
 def _import_legacy():
+    _stub_matplotlib()
     for p in (LEGACY_ROOT, LEGACY_ROOT / "cvrp"):
         if str(p) not in sys.path:
             sys.path.insert(0, str(p))
