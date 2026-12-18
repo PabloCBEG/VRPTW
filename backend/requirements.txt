@@ -1,0 +1,19 @@
+# Runtime
+numpy>=2.0
+scipy>=1.13
+matplotlib>=3.8          # imported by the original CVRP_04.py / VRPTW_00.py
+ortools>=9.10
+fastapi>=0.115
+uvicorn[standard]>=0.30
+pydantic>=2.7
+python-multipart>=0.0.9  # CSV/XLSX upload
+openpyxl>=3.1            # XLSX import
+pyarrow>=16              # address index + data build
+sqlalchemy>=2.0
+httpx>=0.27              # optional Nominatim fallback
+# PostgreSQL/PostGIS driver (only needed when DATABASE_URL points to PostgreSQL)
+psycopg[binary]>=3.1
+# Data build only
+shapely>=2.0
+# Tests
+pytest>=8

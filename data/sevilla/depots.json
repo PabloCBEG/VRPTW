@@ -1,0 +1,128 @@
+{
+  "about": "Logistics locations in Sevilla and its metropolitan area. 'verification' separates confirmed facilities from industrial estates that merely host logistics firms. Coordinates are a point inside the OpenStreetMap polygon of the site (OSM way/relation id in 'evidence'); the solver snaps it to the nearest drivable road. Operating hours and fleets are simulation defaults, not published data. Checked 2026-12-18.",
+  "depots": [
+    {
+      "depot_id": "AMZ-SVQ1",
+      "name": "Amazon SVQ1 fulfilment centre (Dos Hermanas)",
+      "address": "Megapark, next to Polígono La Isla, Dos Hermanas (Sevilla)",
+      "latitude": 37.271803, "longitude": -5.98978,
+      "verification": "verified_distribution_center",
+      "evidence": [
+        "https://press.aboutamazon.com/es/noticias/logistica/2020/9/el-nuevo-centro-logistico-robotizado-de-amazon-en-dos-hermanas-equipado-con-la-tecnologia-mas-avanzada-ya-esta-en-funcionamiento",
+        "https://www.openstreetmap.org/way/835306798"
+      ],
+      "notes": "Amazon press release (24 Sep 2020) confirms the robotised fulfilment centre in Megapark, Dos Hermanas, is operating. OSM polygon tagged 'Amazon SVQ1'."
+    },
+    {
+      "depot_id": "CORREOS-CTA",
+      "name": "Correos CTA Sevilla (automated sorting centre)",
+      "address": "Polígono La Negrilla area, Sevilla",
+      "latitude": 37.37682, "longitude": -5.93864,
+      "verification": "verified_logistics_facility",
+      "evidence": [
+        "https://www.corresponsables.com/actualidad/correos-visitas-area-sur-semana-administracion-abierta-2026/",
+        "overture:place 'Correos CTA La negrilla' (Meta source, confidence 0.73)"
+      ],
+      "notes": "Correos confirms a Centro de Tratamiento Automatizado in Sevilla (open-doors visit, May 2026). The article gives no address; the location comes from an Overture Maps place record with medium confidence."
+    },
+    {
+      "depot_id": "ZAL-BATAN",
+      "name": "ZAL Puerto de Sevilla (Zona de Actividades Logísticas, Batán)",
+      "address": "Carretera de la Esclusa 15, Sevilla",
+      "latitude": 37.353912, "longitude": -6.000622,
+      "verification": "verified_logistics_facility",
+      "evidence": [
+        "https://www.interempresas.net/Naves/25830-ZAL-Sevilla-El-centro-logistico-de-Andalucia.html",
+        "https://www.openstreetmap.org/way/615486600"
+      ],
+      "notes": "Port of Sevilla logistics park (35 ha, >120,000 m2 of warehouses per Interempresas; managed by Sevisur Logística). Multi-tenant park, not a single operator's DC."
+    },
+    {
+      "depot_id": "PORT-TERMINAL",
+      "name": "Port of Sevilla container terminal",
+      "address": "Puerto de Sevilla, Carretera de la Esclusa, Sevilla",
+      "latitude": 37.354606, "longitude": -5.997999,
+      "verification": "verified_logistics_facility",
+      "evidence": ["https://www.openstreetmap.org/way/615484227"],
+      "notes": "Container terminal of the Port of Sevilla on the Guadalquivir (OSM polygon 'Terminal de contenedores')."
+    },
+    {
+      "depot_id": "MERCASEVILLA",
+      "name": "Mercasevilla (central wholesale food market)",
+      "address": "Carretera de Málaga, 41020 Sevilla",
+      "latitude": 37.39155, "longitude": -5.936789,
+      "verification": "verified_logistics_facility",
+      "evidence": [
+        "https://www.sevilla.org/ayuntamiento/unidad-organica/servicio-de-apoyo-juridico/reglamentos-del-municipio-de-sevilla/reglamento-de-prestacion-de-servicios-de-mercados-mayoristas-de-mercasevilla-s.pdf",
+        "https://www.openstreetmap.org/way/59993407"
+      ],
+      "notes": "Municipal wholesale market company (Mercados Centrales de Abastecimiento de Sevilla, S.A.); food distribution hub."
+    },
+    {
+      "depot_id": "CTM-SEVILLA",
+      "name": "Centro de Transporte de Mercancías de Sevilla",
+      "address": "Calle San José de Palmete, Sevilla",
+      "latitude": 37.37893, "longitude": -5.937327,
+      "verification": "verified_logistics_facility",
+      "evidence": [
+        "https://www.openstreetmap.org/way/55848474",
+        "overture:place 'GLS, C/ San José de Palmete 11, Centro de Transportes de Mercancía de Sevilla'"
+      ],
+      "notes": "Freight transport centre; parcel carriers (e.g. GLS) list addresses inside it."
+    },
+    {
+      "depot_id": "PI-NEGRILLA",
+      "name": "Polígono Industrial La Negrilla",
+      "address": "Polígono Industrial La Negrilla, Sevilla",
+      "latitude": 37.380469, "longitude": -5.930434,
+      "verification": "industrial_area",
+      "evidence": ["https://www.openstreetmap.org/way/59987147"],
+      "notes": "Industrial estate; hosts logistics firms (e.g. a NACEX agency, Calle Litografía). Not itself a distribution centre."
+    },
+    {
+      "depot_id": "PI-ELPINO",
+      "name": "Polígono Industrial El Pino",
+      "address": "Polígono Industrial El Pino, Sevilla",
+      "latitude": 37.379025, "longitude": -5.925248,
+      "verification": "industrial_area",
+      "evidence": ["https://www.openstreetmap.org/way/56048656"],
+      "notes": "Industrial estate; business listings include logistics operators (e.g. Salvesen Logística). Not itself a distribution centre."
+    },
+    {
+      "depot_id": "PI-STORE",
+      "name": "Polígono Industrial Store",
+      "address": "Polígono Industrial Store, Sevilla",
+      "latitude": 37.410566, "longitude": -5.960101,
+      "verification": "industrial_area",
+      "evidence": ["https://www.openstreetmap.org/way/28036631"],
+      "notes": "Industrial estate in the north of the city. Not itself a distribution centre."
+    },
+    {
+      "depot_id": "PI-CALONGE",
+      "name": "Polígono Industrial Calonge",
+      "address": "Polígono Industrial Calonge, Sevilla",
+      "latitude": 37.409025, "longitude": -5.953729,
+      "verification": "industrial_area",
+      "evidence": ["https://www.openstreetmap.org/way/39731630"],
+      "notes": "Industrial estate next to Polígono Store. Not itself a distribution centre."
+    },
+    {
+      "depot_id": "PI-CTRA-AMARILLA",
+      "name": "Polígono Industrial Carretera Amarilla",
+      "address": "Polígono Industrial Carretera Amarilla, Sevilla",
+      "latitude": 37.39293, "longitude": -5.948486,
+      "verification": "industrial_area",
+      "evidence": ["https://www.openstreetmap.org/relation/7207681"],
+      "notes": "Large industrial estate in the east of the city. Not itself a distribution centre."
+    },
+    {
+      "depot_id": "PI-LAISLA",
+      "name": "Polígono Industrial La Isla (Dos Hermanas)",
+      "address": "Polígono Industrial La Isla, Dos Hermanas (Sevilla)",
+      "latitude": 37.281629, "longitude": -5.995617,
+      "verification": "industrial_area",
+      "evidence": ["https://www.openstreetmap.org/way/39886969"],
+      "notes": "Industrial estate; business listings include DHL Supply Chain and SEUR premises (Calle Torre de los Herberos). Not itself a distribution centre."
+    }
+  ]
+}
