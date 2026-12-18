@@ -1,0 +1,49 @@
+# docker compose up --build        -> http://localhost:8000 (dashboard + API, PostGIS storage)
+# docker compose --profile osrm up -> also runs an OSRM server for Andalucía (optional cross-check)
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_DB: vrp
+      POSTGRES_USER: vrp
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-vrp}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vrp -d vrp"]
+      interval: 5s
+      retries: 20
+
+  app:
+    build: .
+    ports: ["8000:8000"]
+    environment:
+      DATABASE_URL: postgresql+psycopg://vrp:${POSTGRES_PASSWORD:-vrp}@db:5432/vrp
+      VRP_SPEED_FACTOR: ${VRP_SPEED_FACTOR:-0.75}
+      # Optional OpenStreetMap geocoder fallback (respect its usage policy):
+      VRP_NOMINATIM_URL: ${VRP_NOMINATIM_URL:-}
+      VRP_NOMINATIM_UA: ${VRP_NOMINATIM_UA:-sevilla-vrp-platform/1.0}
+    depends_on:
+      db: { condition: service_healthy }
+
+  # Optional: OSRM car routing for Andalucía, to cross-check road distances (not used by the solver).
+  osrm:
+    profiles: ["osrm"]
+    image: osrm/osrm-backend:v5.27.1
+    volumes: [osrm:/data]
+    ports: ["5000:5000"]
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        set -e
+        if [ ! -f /data/andalucia-latest.osrm.mldgr ]; then
+          apt-get update >/dev/null && apt-get install -y wget >/dev/null
+          wget -q -O /data/andalucia-latest.osm.pbf https://download.geofabrik.de/europe/spain/andalucia-latest.osm.pbf
+          osrm-extract -p /opt/car.lua /data/andalucia-latest.osm.pbf
+          osrm-partition /data/andalucia-latest.osrm
+          osrm-customize /data/andalucia-latest.osrm
+        fi
+        osrm-routed --algorithm mld /data/andalucia-latest.osrm
+
+volumes:
+  pgdata:
+  osrm:

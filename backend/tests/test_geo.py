@@ -101,3 +101,24 @@ def test_depot_catalog_labels_and_coverage(graph):
         assert graph.snap(d.longitude, d.latitude).distance_m < 250
         if d.verification == "industrial_area":
             assert "not itself a distribution centre" in d.notes.lower()
+
+
+def test_osrm_crosscheck_parsing():
+    """The OSRM cross-check tool parses /table responses (OSRM itself is optional and not called)."""
+    from vrpplatform.geo.osrm import compare, osrm_table
+
+    class Resp:
+        def raise_for_status(self):
+            pass
+
+        def json(self):
+            return {"code": "Ok", "distances": [[0, 1000], [1100, 0]], "durations": [[0, 100], [120, 0]]}
+
+    class Client:
+        def get(self, url, params=None, timeout=None):
+            assert "/table/v1/driving/-5.990000,37.380000;-5.980000,37.390000" in url
+            return Resp()
+
+    D, T = osrm_table("http://osrm", [(-5.99, 37.38), (-5.98, 37.39)], client=Client())
+    r = compare(D * 1.1, T, D, T)
+    assert abs(r["distance_rel_diff_median"] - 0.1) < 1e-9 and r["duration_rel_diff_median"] == 0

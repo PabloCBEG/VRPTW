@@ -1,0 +1,20 @@
+@import "tailwindcss";
+@import "maplibre-gl/dist/maplibre-gl.css";
+
+html, body, #root { height: 100%; }
+body { font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+
+@utility card { @apply rounded-xl border border-slate-800 bg-slate-900/70 p-4; }
+@utility btn { @apply inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition disabled:opacity-40; }
+@utility btn-primary { @apply inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition disabled:opacity-40 bg-sky-500 text-slate-950 hover:bg-sky-400; }
+@utility btn-ghost { @apply inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition disabled:opacity-40 border border-slate-700 text-slate-200 hover:bg-slate-800; }
+@utility input { @apply w-full rounded-md border border-slate-700 bg-slate-950 px-2 py-1 text-sm text-slate-100 outline-none focus:border-sky-500; }
+@utility label { @apply text-xs font-medium uppercase tracking-wide text-slate-400; }
+
+table.data { width: 100%; text-align: left; font-size: 0.875rem; }
+table.data th { border-bottom: 1px solid var(--color-slate-800); padding: 0.375rem 0.5rem; font-size: 0.7rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.04em; color: var(--color-slate-400); white-space: nowrap; }
+table.data td { border-bottom: 1px solid color-mix(in oklab, var(--color-slate-800) 60%, transparent); padding: 0.375rem 0.5rem; color: var(--color-slate-200); }
+.maplibregl-popup-content { background: #0f172a; color: #e2e8f0; border: 1px solid #334155; }
+.maplibregl-popup-tip { border-top-color: #0f172a !important; }
+.maplibregl-ctrl-attrib { background: rgba(15, 23, 42, 0.8) !important; color: #94a3b8; }
+.maplibregl-ctrl-attrib a { color: #cbd5e1; }

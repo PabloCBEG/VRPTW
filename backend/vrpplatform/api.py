@@ -118,7 +118,7 @@ def _buildings():
 
 
 @app.get("/api/geo/buildings")
-def buildings(bbox: str, limit: int = 30000):
+def buildings(bbox: str, limit: int = Query(30000, le=120000)):
     import numpy as np
     if not (DATA / "buildings.json.gz").exists():
         raise HTTPException(404, "buildings not built; run python -m vrpplatform.data.build_sevilla --only buildings")
