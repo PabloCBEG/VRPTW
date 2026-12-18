@@ -1,0 +1,21 @@
+{
+  "source": "Overture Maps Foundation (OpenStreetMap-derived roads, ODbL)",
+  "release": "2026-12-16.0",
+  "bbox": [
+    -6.12,
+    37.24,
+    -5.82,
+    37.5
+  ],
+  "built": "2026-12-18T15:52:37Z",
+  "roadgraph": {
+    "nodes": 57745,
+    "edges": 75314,
+    "arcs": 114753,
+    "oneway_edges": 35875,
+    "dropped_nodes": 1359,
+    "components": 727
+  },
+  "addresses": 290395,
+  "buildings": 219083
+}
