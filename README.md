@@ -102,8 +102,8 @@ No result is presented as optimal: none of the included solvers proves optimalit
 
 ## Deploying to Vercel
 
-The repository deploys to Vercel as one project: `vercel.json` builds the React app into `public/`
-(served from the CDN) and runs the FastAPI backend from `app.py` as a Python function with a slim
+The repository deploys to Vercel as one project: `vercel.json` builds the React app into `frontend/dist/`
+(the FastAPI app serves it, and its `/assets` mount is promoted to the CDN) and runs the FastAPI backend from `app.py` as a Python function with a slim
 dependency set (`requirements.txt`: no PostGIS driver, pyarrow or matplotlib; the address index is
 read from `data/sevilla/addresses.npz` and the original scripts get a placeholder `matplotlib`).
 
